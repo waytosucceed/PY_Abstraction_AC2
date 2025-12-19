@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges</title>
+    <link rel="stylesheet" href="styles1.css">
+    <!-- Optional: Font Awesome for Eye Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        main {
+            width: 90%;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 35px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ff0000;
+        }
+
+        .eye-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 10px;
+            color: #333;
+            display: none;
+            /* Hidden initially */
+        }
+
+        .eye-icon:hover {
+            color: #007BFF;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+        Challenges
+        👉🏽
+        <a href="https://colab.research.google.com/drive/1Bkoa8xyYAnCf7hLC4XNOICS1ed9NtnL-?usp=sharing" target="_blank"
+            class="button">Open Template</a>
+    </p>
+
+    <main>
+        <section id="activity1">
+            <h2>Challenge Activity: Notification System
+
+            </h2>
+            <p style="font-size: 1.4rem; line-height: 2.5rem;">
+               In this activity you will create a Notification System using abstraction. The system will have a common rule for sending messages, while each type of notification will decide its own way of sending. You will also add simple checks before sending to make the activity more engaging.
+
+<br><b><u>Here are the steps you need to follow:</u></b>
+
+            </p>
+
+            <div style="display: flex;">
+                <!-- <div style="width: 50%;">
+                    <button class="show-answer-btn" id="show-answer-btn2">Show Code</button>
+                    <img src="./images/Image_27.png" class="answer-img" id="answer-img2" alt="Student selection example"
+                        style="width: 50%; display: none;">
+                </div> -->
+                <!-- <div style="width: 50%;">
+                    <button class="show-answer-btn" id="show-answer-btn1">Output</button>
+                   // Eye icon to be shown only after Output is visible
+                    <i class="fas fa-eye eye-icon" id="eyeIcon" title="View Image"></i>
+                    <img src="./images/Image_41.gif" class="answer-img" id="answer-img1" alt="Student selection example"
+                        style="width: 100%; display: none;">
+                </div> -->
+            </div>
+
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                   Step 1: Import ABC and abstractmethod from the abc module.
+                </b>
+           
+            <div style="justify-content: center; display: flex; "> <img width="30%" src="./images/Image_21.png" alt="">
+            </div>
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 2: Creating abstract class
+
+                </b>
+            <ul>
+                <li>Create an abstract class <b>Notification</b> that inherits from <b>ABC</b>.</li>
+                <li>Inside it, define an abstract method <b>send(self, message)</b>. Use <b>@abstractmethod</b> above <b>send(self, message)</b>. Add pass inside this method.</li>
+
+
+            </ul>
+
+            <div style="justify-content: center; display: flex; "> <img width="25%" src="./images/Image_22.png" alt="">
+            </div>
+
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 3: Creating SMSNotification child class
+                </b>
+            <ul>
+                <ul>
+                    <li>Create a class <b>SMSNotification</b> that inherits from <b>Notification</b>.</li>
+                    <li>Add a <b>__init__(self, number)</b> method to accept a phone number. Inside the method create an attribute <b>number</b> and set it to the value passed as a parameter using <b>self.number = number</b></li>
+                    <li>Create <b>send(self, message)</b> method, check if the phone number has exactly 10 digits. If valid, print "Sending SMS: &lt;message&gt;". Otherwise, print "Invalid number".</li>
+                </ul>
+                
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="40%" src="./images/Image_23.png" alt="">
+            </div>
+            </p>
+
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 4: Creating EmailNotification child class
+                </b>
+
+            <ul>
+               <li><b>Create a class EmailNotification that inherits from Notification.</b></li>
+               <li>Add a <b>__init__(self, email)</b> method to accept a phone number. Inside the method create an attribute <b>email</b> and set it to the value passed as a parameter using <b>self.email = email</b></li>
+               <li>Create <b>send(self, message)</b> method, check if the email contains "@". If valid, print "Sending Email: &lt;message&gt". Otherwise, print "Invalid email address".</li>
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="40%" src="./images/Image_24.png" alt="">
+            </div>
+
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 5: Create objects of both classes with sample data.
+                </b>
+            <div style="justify-content: center; display: flex; "> <img width="40%" src="./images/Image_25.png" alt="">
+            </div>
+
+            </p>
+
+
+             <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 6: Store the objects in a list and loop through the list
+                </b>
+
+            <ul>
+                <li>Create a variable named <b>notifications</b> and store both the <b>SMSNotification</b> and <b>EmailNotification</b> objects in it.</li>
+                <li>Use a <b>for</b> loop to iterate through each object in the notifications list. Inside the loop, call the <b>send()</b> method on each object and pass the message <b>"Your order has been successfully placed!"</b>.</li>
+
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_26.png" alt="">
+            </div>
+
+            </p>
+
+             
+
+
+
+            <br><br>
+        </section>
+    </main>
+
+    <button class="goback" onclick="window.location.href='index.html'">Go Back</button>
+    <br>
+
+    <!-- Modal HTML -->
+    <div id="imageModal" class="modal">
+        <span class="close" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get elements safely
+            const showCodeBtn = document.getElementById('show-answer-btn2');
+            const codeImg = document.getElementById('answer-img2');
+
+            const showOutputBtn = document.getElementById('show-answer-btn1');
+            const outputImg = document.getElementById('answer-img1');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+
+            // Initialize display state
+            if (codeImg) codeImg.style.display = 'none';
+            if (outputImg) outputImg.style.display = 'none';
+            if (eyeIcon) eyeIcon.style.display = 'none';
+
+            // Show/Hide Code
+            if (showCodeBtn && codeImg) {
+                showCodeBtn.addEventListener('click', function () {
+                    if (codeImg.style.display === 'none' || codeImg.style.display === '') {
+                        codeImg.style.display = 'block';
+                        this.textContent = 'Hide Code';
+                    } else {
+                        codeImg.style.display = 'none';
+                        this.textContent = 'Show Code';
+                    }
+                });
+            }
+
+            // Show/Hide Output
+            if (showOutputBtn && outputImg && eyeIcon) {
+                showOutputBtn.addEventListener('click', function () {
+                    if (outputImg.style.display === 'none' || outputImg.style.display === '') {
+                        outputImg.style.display = 'block';
+                        eyeIcon.style.display = 'inline';
+                        this.textContent = 'Hide Output';
+                    } else {
+                        outputImg.style.display = 'none';
+                        eyeIcon.style.display = 'none';
+                        this.textContent = 'Output';
+                    }
+                });
+            }
+
+            // Eye Icon -> Show Modal
+            if (eyeIcon && modal && modalImg) {
+                eyeIcon.addEventListener('click', function () {
+                    modal.style.display = 'block';
+                    modalImg.src = './images/Image_41.gif'; // Update path if dynamic
+                });
+            }
+
+            // Close Modal Button
+            if (closeModal && modal) {
+                closeModal.addEventListener('click', function () {
+                    modal.style.display = 'none';
+                });
+            }
+
+            // Click outside modal to close
+            if (modal) {
+                window.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>
